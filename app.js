@@ -208,7 +208,17 @@ form.addEventListener("submit",e=>{
 $("new-inquiry-btn").onclick=()=>{form.reset();["studentName","parentName","grade","mobile","schoolingType","city"].forEach(k=>$("err-"+k).textContent="");st.hidden=true;okCard.hidden=true;form.hidden=false};
 
 document.querySelectorAll("[data-pdf-key]").forEach(b=>b.onclick=()=>{const k=b.dataset.pdfKey,e=cfg.pdfs&&cfg.pdfs[k];if(e)openViewer(e.title,e.driveUrl,e.subtitle,false,e.builtIn,k!=="brochure")});
-document.querySelectorAll("[data-video-key]").forEach(b=>b.onclick=()=>{const e=cfg[b.dataset.videoKey];if(e)openViewer(e.title,e.driveUrl,e.subtitle,false,null,false)});
+document.querySelectorAll("[data-video-key]").forEach(b=>{
+  const e=cfg[b.dataset.videoKey];if(!e)return;
+  const pv=embedUrl(e.driveUrl);if(b.tagName==="A"&&pv)b.href=pv;
+  b.onclick=ev=>{
+    const isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||window.innerWidth<=768;
+    // On mobile, let the native <a> open Drive's full-screen /preview player directly (no nested iframe block!)
+    if(isMobile&&b.tagName==="A"&&pv)return;
+    ev.preventDefault();
+    openViewer(e.title,e.driveUrl,e.subtitle,false,null,false);
+  };
+});
 document.querySelectorAll("[data-drive-key]").forEach(b=>b.onclick=()=>{const e=cfg.campusDrives&&cfg.campusDrives[b.dataset.driveKey];if(e)openViewer(e.title,e.driveFolderUrl,e.subtitle,true,e.builtIn,true)});
 $("close-pdf-btn").onclick=closePdf;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pdfModal.hidden)closePdf()});

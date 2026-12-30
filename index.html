@@ -11,10 +11,10 @@
 <meta http-equiv="Expires" content="0">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://drive.google.com https://lh3.googleusercontent.com https:; media-src 'self' blob: https:; frame-src https://drive.google.com https://docs.google.com https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self'; base-uri 'self'; form-action 'self' https://script.google.com https://wa.me;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://drive.google.com https://lh3.googleusercontent.com https:; media-src 'self' blob: https:; frame-src https://drive.google.com https://docs.google.com https://youtube.googleapis.com https://*.googleusercontent.com https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self'; base-uri 'self'; form-action 'self' https://script.google.com https://wa.me;">
 <link rel="icon" type="image/jpeg" href="gurukul-emblem.jpg">
 <link rel="apple-touch-icon" href="gurukul-emblem.jpg">
-<link rel="stylesheet" href="style.css?v=1.6.3">
+<link rel="stylesheet" href="style.css?v=1.6.4">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
@@ -116,14 +116,14 @@
   </section>
 
   <section aria-labelledby="video-heading" class="section video-section">
-    <button type="button" class="campus-video-card" id="open-video-btn" data-video-key="campusVideo">
+    <a class="campus-video-card" id="open-video-btn" data-video-key="campusVideo" href="https://drive.google.com/file/d/1N6zFdyjyG1qyVsoLpMnweJLo1egudRQn/preview" target="_blank" rel="noopener noreferrer">
       <span class="card-icon video-icon"><svg class="ic"><use href="#i-play"/></svg></span>
       <span class="card-body">
         <span class="card-title" id="video-heading">Campus Video</span>
         <span class="card-sub">Tap to watch our campus tour • View only</span>
       </span>
       <span class="card-badge video-badge"><svg class="ic-sm"><use href="#i-play"/></svg>Watch</span>
-    </button>
+    </a>
   </section>
 
   <section id="inquiry-section" aria-labelledby="inquiry-heading" class="section inquiry-section">
@@ -223,7 +223,7 @@
   </div>
 </div>
 
-<script src="config.js?v=1.6.3"></script>
-<script src="app.js?v=1.6.3"></script>
+<script src="config.js?v=1.6.4"></script>
+<script src="app.js?v=1.6.4"></script>
 </body>
 </html>

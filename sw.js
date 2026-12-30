@@ -1,5 +1,5 @@
-const CACHE="ssgis-bharuch-v1.6.3";
-const ASSETS=["./","./index.html","./style.css?v=1.6.3","./config.js?v=1.6.3","./app.js?v=1.6.3","./content.js?v=1.6.3","./gurukul-emblem.jpg","./gurukul-logo.jpg"];
+const CACHE="ssgis-bharuch-v1.6.4";
+const ASSETS=["./","./index.html","./style.css?v=1.6.4","./config.js?v=1.6.4","./app.js?v=1.6.4","./content.js?v=1.6.4","./gurukul-emblem.jpg","./gurukul-logo.jpg"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS).catch(()=>{})))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
