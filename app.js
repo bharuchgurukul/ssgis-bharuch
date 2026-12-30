@@ -8,7 +8,7 @@ const embedUrl=u=>{
   const id=driveId(u);
   if(id&&l.includes("drive.google.com")){
     if(l.includes("/folders/"))return"https://drive.google.com/embeddedfolderview?id="+encodeURIComponent(id)+"#grid";
-    return"https://drive.google.com/file/d/"+encodeURIComponent(id)+"/preview?embedded=true";
+    return"https://drive.google.com/file/d/"+encodeURIComponent(id)+"/preview";
   }
   return"https://docs.google.com/gview?embedded=true&url="+encodeURIComponent(u.replace(/export=download/gi,"export=view").trim());
 };
@@ -88,6 +88,20 @@ function renderBuiltIn(kind){
       tabs.append(b);
     });
     drawDay(today);wrap.append(tabs,body);
+  }else if(kind==="photos"){
+    const list=C.photos||[],h=el("div","doc-head");
+    h.append(el("small","","Activity Photo Gallery • View Only"),el("h4","","Campus, Hostel, Labs & Sports ("+list.length+")"));
+    wrap.append(h);
+    const grid=el("div","photo-grid");
+    list.forEach(([id,cat,cap])=>{
+      const card=el("figure","gal-card"),img=el("img");
+      img.src="https://lh3.googleusercontent.com/d/"+encodeURIComponent(id)+"=w720";
+      img.alt=cap;img.loading="lazy";img.draggable=false;img.referrerPolicy="no-referrer";
+      const meta=el("figcaption","gal-meta");
+      meta.append(el("span","gal-cat",cat),el("b","gal-cap",cap));
+      card.append(img,meta);grid.append(card);
+    });
+    wrap.append(grid);
   }
   contentStage.append(wrap);
   contentStage.hidden=false;pdfLoader.style.display="none";pdfFrame.classList.remove("ready");pdfPh.hidden=true;
@@ -109,7 +123,7 @@ function openViewer(title,rawUrl,sub,isFolder,builtIn){
   pdfPh.hidden=true;contentStage.hidden=true;pdfLoader.style.display="flex";pdfLoader.textContent="Loading…";
   pdfFrame.classList.remove("ready");pdfFrame.onload=null;
   const src=embedUrl(rawUrl);
-  if(builtIn&&!src){
+  if(builtIn==="photos"||(builtIn&&!src)){
     pdfFrame.removeAttribute("src");
     loadContent(()=>renderBuiltIn(builtIn));
   }else if(!src){
@@ -222,12 +236,12 @@ function downloadQr(){
   x.fillText("Shree Swaminarayan Gurukul",400,188);x.fillText("International School, Bharuch",400,226);
   const q=window.MiniQR.createCanvas(qrUrl,{size:620,margin:3,fg:"#2A060B",bg:"#FFFFFF"});
   x.drawImage(q,90,256,620,620);
-  const em=new Image();em.onload=()=>{x.drawImage(em,350,58,100,100);drawFinish()};em.onerror=drawFinish;em.src="assets/gurukul-emblem.jpg";
+  const em=new Image();em.onload=()=>{x.drawImage(em,350,58,100,100);drawFinish()};em.onerror=drawFinish;em.src="gurukul-emblem.jpg";
 }
 
 [["timing-toggle","timing-panel"],["facilities-toggle","facilities-panel"]].forEach(([t,p])=>{$(t).onclick=()=>{const ex=$(t).getAttribute("aria-expanded")==="true";$(t).setAttribute("aria-expanded",String(!ex));$(p).hidden=ex}});
 document.querySelectorAll("[data-pdf-key]").forEach(b=>b.onclick=()=>{const e=cfg.pdfs&&cfg.pdfs[b.dataset.pdfKey];if(e)openViewer(e.title,e.driveUrl,e.subtitle,false,e.builtIn)});
-document.querySelectorAll("[data-drive-key]").forEach(b=>b.onclick=()=>{const e=cfg.campusDrives&&cfg.campusDrives[b.dataset.driveKey];if(e)openViewer(e.title,e.driveFolderUrl,e.subtitle,true)});
+document.querySelectorAll("[data-drive-key]").forEach(b=>b.onclick=()=>{const e=cfg.campusDrives&&cfg.campusDrives[b.dataset.driveKey];if(e)openViewer(e.title,e.driveFolderUrl,e.subtitle,true,e.builtIn)});
 document.querySelectorAll("[data-led-mode]").forEach(b=>b.onclick=()=>setLedMode(b.dataset.ledMode));
 $("close-pdf-btn").onclick=closePdf;
 $("open-qr-btn").onclick=()=>{qrModal.hidden=false;document.body.style.overflow="hidden";toggleCtrls(false);setupConfigVideo();renderQr(location.href.split("#")[0])};

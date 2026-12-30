@@ -131,6 +131,13 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ari
 .menu-day-row{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-bottom:1px solid var(--bd);font-size:.86rem}
 .menu-day-row:last-child{border-bottom:0}.menu-lbl{font-weight:700;color:var(--mu);min-width:110px}.menu-val{font-weight:700;color:var(--md);text-align:right}
 .doc-office{background:var(--gs);border:1.5px solid var(--g);border-radius:12px;padding:12px;text-align:center;font-size:.85rem;font-weight:700;color:var(--md)}
+.photo-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:500px){.photo-grid{grid-template-columns:1fr 1fr}}
+.gal-card{margin:0;background:#fff;border:1.5px solid var(--bd);border-radius:12px;overflow:hidden;box-shadow:var(--sh)}
+.gal-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--gs);pointer-events:none;-webkit-touch-callout:none}
+.gal-meta{padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gal-cat{font-size:.68rem;font-weight:800;text-transform:uppercase;color:var(--m);background:var(--gs);padding:2px 8px;border-radius:999px;flex-shrink:0}
+.gal-cap{font-size:.84rem;color:var(--ink);text-align:right;line-height:1.25}
 
 /* ---------- Live LED Standee & QR Mode ---------- */
 .led-overlay{position:fixed;inset:0;z-index:1200;background:linear-gradient(155deg,var(--md),#2A050A);color:var(--w);overflow:hidden;display:flex;flex-direction:column}

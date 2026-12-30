@@ -64,13 +64,14 @@ const APP_CONFIG = {
   campusDrives: {
     campus1: {
       title: "Campus 1 Photos",
-      subtitle: "Google Drive gallery • View only",
+      subtitle: "Ask owner to set 'Anyone with link → Viewer'",
       driveFolderUrl: "https://drive.google.com/drive/folders/1xCqXwvgptSjac01EfQ6ENqe4Oe_opyPU?usp=drive_link"
     },
     campus2: {
-      title: "Campus 2 Photos",
-      subtitle: "Google Drive gallery • View only",
-      driveFolderUrl: "https://drive.google.com/drive/folders/1EhtX0Qaq1_q2jP6JnzUVXtqmc_QTLfS4?usp=drive_link"
+      title: "Facilities & Activity Photos",
+      subtitle: "33 campus, hostel, lab & sports photos • View only",
+      builtIn: "photos",
+      driveFolderUrl: "https://drive.google.com/drive/folders/1EhtX0Qaq1_q2jP6JnzUVXtqmc_QTLfS4?usp=sharing"
     }
   },
 
@@ -99,7 +100,7 @@ const APP_CONFIG = {
     { title: "21st Century Skills & Bus", desc: "Martial Arts, Design, Public Speaking, Fintech, Entrepreneurship & Day School bus transport." }
   ],
 
-  appVersion: "1.3.1"
+  appVersion: "1.3.2"
 };
 
 window.APP_CONFIG = APP_CONFIG;

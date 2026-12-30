@@ -166,5 +166,41 @@ window.SCHOOL_CONTENT = {
         ]
       }
     ]
-  }
+  },
+
+  photos: [
+    ["1EIRiD0IQKB5t5pCqQpKujlV3z_U5yffn", "Academics", "Hi-Tech AC Class Room"],
+    ["1F4kRdAT7aEKZblHi-2uQGFmg7lRo6Vbo", "Residential", "AC Hostel Room"],
+    ["1y_7B5EDXPVO9A2zSC4opdLHi50JkDwX6", "Residential", "Dining & Nutrition Hall"],
+    ["1mq9tBpph_ETQUVG3lWu4f9kT889har90", "Labs", "ICT & STEM Lab"],
+    ["1Ekd-9OqatUhvhkMhZpzgk6GKxR9_JOI0", "Labs", "AI & Robotics Lab"],
+    ["1E7PqMNlGlRdNnpUBmfmwKM7GzqopoNYP", "Labs", "Composite Lab"],
+    ["1dM8U8VBkuXcUvr6XtvEflpSkscVnjANL", "Academics", "Library"],
+    ["1BejN56QSUHbnIpQpD5BiIi74n0GTu6tu", "Sports", "Swimming Pool"],
+    ["1I-PW7HB1jARs_r_XBRV0akGsrsgU8qHM", "Sports", "Football"],
+    ["1cV1QdumBhGQMt5hpit8VMKwiy0KwALZY", "Sports", "Open & Box Cricket"],
+    ["1n98R_oUs9IFGitkooYrIA5UUIqE72qg9", "Sports", "Basketball"],
+    ["1VlhlaX6_5A6ziRm4sW4YtVGoDv790I0S", "Sports", "Volleyball"],
+    ["1zHVTnXuBXejDmotP3pL-DC5Rg3sMINCF", "Sports", "Badminton"],
+    ["1dTGSfmm5LPCeGzFo2eSpNSsUYBY436Bn", "Sports", "Lawn Tennis"],
+    ["121tY7qo2x6yElHBGeIeuMESM5-UVOHeZ", "Sports", "Pickleball & Zapminton"],
+    ["1fh-kHm-RkP8sfsrAYjmFboh1reigLLz0", "Sports", "Skating"],
+    ["1fD4SzgzlC6wOefEH-bqMKMemkWBHdsvw", "Sports", "Kho-Kho & Kabaddi"],
+    ["11P-uWyZ5uHgshTSG0qswHqv3v_odgnib", "Sports", "Indoor Games"],
+    ["1xPNWCoe1RO8bJSBv5IMW8LUJK4FaIGUO", "Wellness", "Gym"],
+    ["1zaXN4ukZr2JlL7oISuNRpOA3wLaMTpMl", "Campus", "Enjoy Park"],
+    ["1xKpI7zU8fZ26GZnZSMRgcuiA36kGnO-D", "Wellness", "Infirmary"],
+    ["1T-qQ3qhpJ3CpRBJc6rB9qnG8SH8rDVb3", "Arts", "Art & Craft Studio"],
+    ["1GUotfzRpWx7sE3oM4-VxSRrOuiDj_6YM", "Arts", "Music Studio"],
+    ["1Oml63tGrHk3OZnjDvbjSse5aBHO9zgso", "Arts", "Dance Studio"],
+    ["123rNdaA0xOPvU8zG0fHEP7baAOMENAza", "Skills", "Martial Arts"],
+    ["1uRcNWELX9B7ASWFiV2fOlzk81m-A_1Dc", "Skills", "Creative Media"],
+    ["1NHxl3W-h3sr8jAm3aKR6Sk-zs8jywPWL", "Skills", "Public Speaking"],
+    ["1fKy1jab5A2Pn8NURG-ibv8XtdJTdsaCj", "Skills", "Event Management"],
+    ["12_qQjz9bwNIvX2r8aMq4WInOEKkMHhoo", "Skills", "Horticulture"],
+    ["16xca2_KKysFap5y2q1d0a5FRYbl8iH21", "Values", "Morning & Evening Prayer"],
+    ["1W57Akg3VAEEmu_E7L5rYqj8K9QmZEUXw", "Values", "Vidya"],
+    ["1qHszjGUwbz2qO22SaTq9NQP3dDBmXmn", "Values", "Sadvidya"],
+    ["1PNS78slgdIVlFE9SQeBUu0JicpjdTSOT", "Values", "Brahmavidya"]
+  ]
 };
