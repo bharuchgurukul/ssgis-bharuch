@@ -116,6 +116,8 @@ function showViewerMsg(title,desc,showRetry,builtIn,rawUrl){
   $("ph-title").textContent=title;
   $("ph-desc").textContent=desc;
   $("ph-retry-btn").hidden=!showRetry;
+  const openBtn=$("ph-open-btn");
+  if(rawUrl&&okUrl(rawUrl)){openBtn.href=rawUrl;openBtn.hidden=false}else openBtn.hidden=true;
   const offBtn=$("ph-offline-btn");
   offBtn.hidden=!builtIn;
   offBtn.onclick=()=>{if(builtIn)loadContent(()=>renderBuiltIn(builtIn,rawUrl))};
@@ -123,12 +125,13 @@ function showViewerMsg(title,desc,showRetry,builtIn,rawUrl){
 }
 function openDriveFrame(title,src,isFolder,builtIn,rawUrl){
   if(frameTimer){clearTimeout(frameTimer);frameTimer=null}
-  pdfPh.hidden=true;contentStage.hidden=true;pdfLoader.style.display="flex";pdfLoader.textContent="Loading…";
+  pdfPh.hidden=true;contentStage.hidden=true;pdfLoader.style.display="flex";pdfLoader.textContent="Loading PDF…";
   pdfFrame.classList.remove("ready");pdfFrame.onload=null;
+  const dl=$("pdf-direct-link");if(rawUrl&&okUrl(rawUrl)){dl.href=rawUrl;dl.hidden=false}else dl.hidden=true;
   let done=false;
   frameTimer=setTimeout(()=>{
-    if(!done)showViewerMsg(title+" is taking longer to load",isFolder?"The Google Drive folder may be Restricted or network is slow.":"Google Drive is slow on mobile data right now. Tap Quick Summary to view instantly!",true,builtIn,rawUrl);
-  },6000);
+    if(!done)showViewerMsg(title+" is loading slowly","Your mobile browser or network delayed the embedded viewer. Tap 'Open PDF Directly' (still View Only, no download) or 'View Quick Summary'.",true,builtIn,rawUrl);
+  },15000);
   pdfFrame.onload=()=>{
     done=true;if(frameTimer){clearTimeout(frameTimer);frameTimer=null}
     pdfLoader.style.display="none";pdfPh.hidden=true;pdfFrame.classList.add("ready");
@@ -139,6 +142,7 @@ function openViewer(title,rawUrl,sub,isFolder,builtIn,preferInstant){
   lastViewerArgs=[title,rawUrl,sub,isFolder,builtIn,false];
   if(frameTimer){clearTimeout(frameTimer);frameTimer=null}
   $("pdf-modal-title").textContent=title||"Preview";
+  const dl=$("pdf-direct-link");dl.hidden=true;
   pdfPh.hidden=true;contentStage.hidden=true;pdfLoader.style.display="flex";pdfLoader.textContent="Loading…";
   pdfFrame.classList.remove("ready");pdfFrame.onload=null;
   const src=embedUrl(rawUrl);
@@ -153,7 +157,7 @@ function openViewer(title,rawUrl,sub,isFolder,builtIn,preferInstant){
   }
   pdfModal.hidden=false;document.body.style.overflow="hidden";$("close-pdf-btn").focus();
 }
-const closePdf=()=>{if(frameTimer){clearTimeout(frameTimer);frameTimer=null}pdfModal.hidden=true;pdfFrame.classList.remove("ready");pdfFrame.removeAttribute("src");contentStage.hidden=true;document.body.style.overflow=""};
+const closePdf=()=>{if(frameTimer){clearTimeout(frameTimer);frameTimer=null}$("pdf-direct-link").hidden=true;pdfModal.hidden=true;pdfFrame.classList.remove("ready");pdfFrame.removeAttribute("src");contentStage.hidden=true;document.body.style.overflow=""};
 $("ph-retry-btn").onclick=()=>{if(lastViewerArgs)openViewer.apply(null,lastViewerArgs)};
 pdfModal.addEventListener("contextmenu",e=>e.preventDefault());
 

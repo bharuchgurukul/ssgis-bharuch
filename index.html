@@ -14,7 +14,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://drive.google.com https://lh3.googleusercontent.com https:; media-src 'self' blob: https:; frame-src https://drive.google.com https://docs.google.com https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self'; base-uri 'self'; form-action 'self' https://script.google.com https://wa.me;">
 <link rel="icon" type="image/jpeg" href="gurukul-emblem.jpg">
 <link rel="apple-touch-icon" href="gurukul-emblem.jpg">
-<link rel="stylesheet" href="style.css?v=1.5.0">
+<link rel="stylesheet" href="style.css?v=1.5.1">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
@@ -190,7 +190,10 @@
 <div id="pdf-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title" hidden>
   <div class="modal-topbar">
     <div class="modal-title-wrap"><h3 id="pdf-modal-title">Document Preview</h3><span class="view-only-pill">View Only</span></div>
-    <button type="button" class="icon-btn" id="close-pdf-btn" aria-label="Close viewer"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div style="display:flex;gap:6px;align-items:center">
+      <a id="pdf-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="topbar-open-btn" hidden>Open ↗</a>
+      <button type="button" class="icon-btn" id="close-pdf-btn" aria-label="Close viewer"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
   </div>
   <div class="pdf-viewer-stage">
     <div id="pdf-loader" class="viewer-loader">Loading document…</div>
@@ -202,9 +205,10 @@
       <h4 id="ph-title">Link Pending</h4>
       <p id="ph-desc">Paste the Google Drive share link inside config.js.</p>
       <div class="ph-actions">
-        <button type="button" id="ph-retry-btn" class="btn btn-maroon" hidden>Retry Loading</button>
-        <button type="button" id="ph-offline-btn" class="btn btn-gold" hidden>View Quick Summary (Offline)</button>
-        <a id="ph-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa"><svg class="ic"><use href="#i-chat"/></svg>Request Info on WhatsApp</a>
+        <a id="ph-open-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-maroon" hidden>Open PDF Directly (View Only)</a>
+        <button type="button" id="ph-retry-btn" class="btn btn-maroon-outline" hidden>Retry</button>
+        <button type="button" id="ph-offline-btn" class="btn btn-gold" hidden>View Quick Summary</button>
+        <a id="ph-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa"><svg class="ic"><use href="#i-chat"/></svg>WhatsApp</a>
       </div>
     </div>
   </div>
@@ -255,7 +259,7 @@
   </div>
 </div>
 
-<script src="config.js?v=1.5.0"></script>
-<script src="app.js?v=1.5.0"></script>
+<script src="config.js?v=1.5.1"></script>
+<script src="app.js?v=1.5.1"></script>
 </body>
 </html>
