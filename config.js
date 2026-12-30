@@ -59,6 +59,13 @@ const APP_CONFIG = {
     }
   },
 
+  // Campus Video (Google Drive preview — verified public, NO download button!)
+  campusVideo: {
+    title: "Campus Video",
+    subtitle: "Watch our campus tour • View only",
+    driveUrl: "https://drive.google.com/file/d/1N6zFdyjyG1qyVsoLpMnweJLo1egudRQn/view?usp=sharing"
+  },
+
   // Real Google Drive Photo Folders (Campus 1 & Campus 2 — View Only)
   campusDrives: {
     campus1: {
@@ -99,7 +106,7 @@ const APP_CONFIG = {
     { title: "21st Century Skills & Bus", desc: "Martial Arts, Design, Public Speaking, Fintech, Entrepreneurship & Day School bus transport." }
   ],
 
-  appVersion: "1.6.1"
+  appVersion: "1.6.3"
 };
 
 window.APP_CONFIG = APP_CONFIG;

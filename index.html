@@ -14,7 +14,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://drive.google.com https://lh3.googleusercontent.com https:; media-src 'self' blob: https:; frame-src https://drive.google.com https://docs.google.com https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self'; base-uri 'self'; form-action 'self' https://script.google.com https://wa.me;">
 <link rel="icon" type="image/jpeg" href="gurukul-emblem.jpg">
 <link rel="apple-touch-icon" href="gurukul-emblem.jpg">
-<link rel="stylesheet" href="style.css?v=1.6.1">
+<link rel="stylesheet" href="style.css?v=1.6.3">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
@@ -39,6 +39,7 @@
 <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
 <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22.5 6.4a2.8 2.8 0 0 0-1.9-2C18.9 4 12 4 12 4s-6.9 0-8.6.5a2.8 2.8 0 0 0-1.9 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.6 2.8 2.8 0 0 0 1.9 2c1.7.4 8.6.4 8.6.4s6.9 0 8.6-.5a2.8 2.8 0 0 0 1.9-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.6zM9.8 15.2V8.8L15.5 12z"/></symbol>
 <symbol id="i-xl" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
 <header class="hero">
@@ -112,6 +113,17 @@
       <a id="maps-btn" href="#" target="_blank" rel="noopener noreferrer" class="direct-btn"><svg class="ic"><use href="#i-pin"/></svg><div><strong>Google Maps Location</strong><span>NH-48, Mulad Chowk, Mandava</span></div><svg class="ic-xs"><use href="#i-ext"/></svg></a>
       <a id="call-btn" href="tel:+919000300580" class="direct-btn"><svg class="ic"><use href="#i-phone"/></svg><div><strong>Direct Call</strong><span id="phone-display">+91 9000 300 580</span></div><svg class="ic-xs"><use href="#i-ext"/></svg></a>
     </div>
+  </section>
+
+  <section aria-labelledby="video-heading" class="section video-section">
+    <button type="button" class="campus-video-card" id="open-video-btn" data-video-key="campusVideo">
+      <span class="card-icon video-icon"><svg class="ic"><use href="#i-play"/></svg></span>
+      <span class="card-body">
+        <span class="card-title" id="video-heading">Campus Video</span>
+        <span class="card-sub">Tap to watch our campus tour • View only</span>
+      </span>
+      <span class="card-badge video-badge"><svg class="ic-sm"><use href="#i-play"/></svg>Watch</span>
+    </button>
   </section>
 
   <section id="inquiry-section" aria-labelledby="inquiry-heading" class="section inquiry-section">
@@ -195,7 +207,7 @@
   <div class="pdf-viewer-stage">
     <div id="pdf-loader" class="viewer-loader">Loading document…</div>
     <div id="content-stage" class="content-stage" hidden></div>
-    <iframe id="pdf-frame" title="View-only school document" allow="autoplay" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe id="pdf-frame" title="View-only school document" allow="autoplay; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
     <div class="drive-popout-shield" aria-hidden="true"></div>
     <div id="pdf-placeholder" class="viewer-placeholder" hidden>
       <svg viewBox="0 0 24 24" class="ic ph-icon"><use href="#i-doc"/></svg>
@@ -211,7 +223,7 @@
   </div>
 </div>
 
-<script src="config.js?v=1.6.1"></script>
-<script src="app.js?v=1.6.1"></script>
+<script src="config.js?v=1.6.3"></script>
+<script src="app.js?v=1.6.3"></script>
 </body>
 </html>

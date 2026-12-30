@@ -192,7 +192,7 @@ window.SCHOOL_CONTENT = {
     ["12_qQjz9bwNIvX2r8aMq4WInOEKkMHhoo", "Skills", "Horticulture"],
     ["16xca2_KKysFap5y2q1d0a5FRYbl8iH21", "Values", "Morning & Evening Prayer"],
     ["1W57Akg3VAEEmu_E7L5rYqj8K9QmZEUXw", "Values", "Vidya"],
-    ["1qHszjGUwbz2qO22SaTq9NQP3dDBmXmn", "Values", "Sadvidya"],
+    ["1qHszjGUwbz_2qO22SaTq9NQP3dDBmXmn", "Values", "Sadvidya"],
     ["1PNS78slgdIVlFE9SQeBUu0JicpjdTSOT", "Values", "Brahmavidya"]
   ]
 };
