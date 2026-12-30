@@ -14,7 +14,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://drive.google.com https://lh3.googleusercontent.com https:; media-src 'self' blob: https:; frame-src https://drive.google.com https://docs.google.com https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self'; base-uri 'self'; form-action 'self' https://script.google.com https://wa.me;">
 <link rel="icon" type="image/jpeg" href="gurukul-emblem.jpg">
 <link rel="apple-touch-icon" href="gurukul-emblem.jpg">
-<link rel="stylesheet" href="style.css?v=1.3.2">
+<link rel="stylesheet" href="style.css?v=1.5.0">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
@@ -45,9 +45,8 @@
   <div class="hero-ornament" aria-hidden="true"></div>
   <div class="container hero-inner">
     <div class="hero-logo-card">
-      <img src="gurukul-logo.jpg" alt="Shree Swaminarayan Gurukul International School, Bharuch logo" class="hero-logo" width="320" height="110">
+      <img src="gurukul-logo.jpg" alt="Shree Swaminarayan Gurukul International School, Bharuch logo" class="hero-logo" width="300" height="102">
     </div>
-    <p class="event-pill" id="event-badge">Surat Shakotsav Exhibition • Admissions 2027-28</p>
     <h1 class="school-title" id="school-name">Shree Swaminarayan Gurukul International School, Bharuch</h1>
     <p class="school-tagline" id="school-tagline">Admissions Open 2027-28 | NH-48, Mulad Chowk, Mandava-393001, Bharuch</p>
     <div class="hero-cta-row">
@@ -59,8 +58,8 @@
 
 <main class="container main-content">
   <div class="info-banner" role="note">
-    <svg class="ic"><use href="#i-shield"/></svg>
-    <span>View-only portal (no PDF download). Works fast even on weak mobile networks.</span>
+    <svg class="ic-sm"><use href="#i-shield"/></svg>
+    <span>Official View-Only Portal • Fast on mobile data</span>
   </div>
 
   <div id="offline-banner" class="offline-banner" hidden>
@@ -72,62 +71,39 @@
     <div class="card-grid">
       <button type="button" class="action-card card-maroon" data-pdf-key="brochure">
         <span class="card-icon"><svg class="ic"><use href="#i-doc"/></svg></span>
-        <span class="card-body"><span class="card-title">School Brochure</span><span class="card-sub">View PDF online • No download</span></span>
+        <span class="card-body"><span class="card-title">School Brochure</span><span class="card-sub">12-page official brochure • View only</span></span>
         <span class="card-badge"><svg class="ic-sm"><use href="#i-eye"/></svg>View</span>
       </button>
 
-      <button type="button" class="action-card card-maroon" data-pdf-key="introduction">
+      <button type="button" class="action-card card-crimson" data-pdf-key="introduction">
         <span class="card-icon"><svg class="ic"><use href="#i-book"/></svg></span>
-        <span class="card-body"><span class="card-title">Gurukul Introduction</span><span class="card-sub">Welcome &amp; vision overview PDF</span></span>
-        <span class="card-badge"><svg class="ic-sm"><use href="#i-eye"/></svg>View</span>
+        <span class="card-body"><span class="card-title">Gurukul Introduction</span><span class="card-sub">Since 1947 • Instant view</span></span>
+        <span class="card-badge"><svg class="ic-sm"><use href="#i-eye"/></svg>Open</span>
       </button>
 
-      <button type="button" class="action-card" data-pdf-key="foodMenu">
+      <button type="button" class="action-card card-royal" data-pdf-key="timing">
+        <span class="card-icon"><svg class="ic"><use href="#i-clock"/></svg></span>
+        <span class="card-body"><span class="card-title">School Timetable &amp; Timing</span><span class="card-sub">Day Scholar &amp; Hostel • Instant view</span></span>
+        <span class="card-badge"><svg class="ic-sm"><use href="#i-eye"/></svg>Open</span>
+      </button>
+
+      <button type="button" class="action-card card-saffron" data-pdf-key="foodMenu">
         <span class="card-icon"><svg class="ic"><use href="#i-food"/></svg></span>
-        <span class="card-body"><span class="card-title">Food Menu (Satvik Meals)</span><span class="card-sub">Daily breakfast &amp; lunch menu PDF</span></span>
-        <span class="card-badge"><svg class="ic-sm"><use href="#i-eye"/></svg>View</span>
-      </button>
-
-      <button type="button" class="action-card card-gold" data-drive-key="campus1">
-        <span class="card-icon"><svg class="ic"><use href="#i-photo"/></svg></span>
-        <span class="card-body"><span class="card-title">Campus 1 Photos</span><span class="card-sub">Google Drive gallery • View only</span></span>
+        <span class="card-body"><span class="card-title">Prasad / Food Menu</span><span class="card-sub">Mon–Sun satvik meals • Instant view</span></span>
         <span class="card-badge"><svg class="ic-sm"><use href="#i-eye"/></svg>Open</span>
       </button>
 
-      <button type="button" class="action-card card-gold" data-drive-key="campus2">
+      <button type="button" class="action-card card-teal" data-drive-key="campus2">
         <span class="card-icon"><svg class="ic"><use href="#i-photo"/></svg></span>
-        <span class="card-body"><span class="card-title">Facilities &amp; Activity Photos (33)</span><span class="card-sub">Hostel, labs, sports &amp; campus • View only</span></span>
+        <span class="card-body"><span class="card-title">Campus &amp; Activity Photos (33)</span><span class="card-sub">Hostel, labs, sports &amp; more • View only</span></span>
         <span class="card-badge"><svg class="ic-sm"><use href="#i-eye"/></svg>Open</span>
       </button>
 
-      <button type="button" class="action-card" data-pdf-key="pamphlet">
+      <button type="button" class="action-card card-emerald" data-pdf-key="pamphlet">
         <span class="card-icon"><svg class="ic"><use href="#i-school"/></svg></span>
-        <span class="card-body"><span class="card-title">Pamphlet &amp; Facilities PDF</span><span class="card-sub">Hostel, transport, academics &amp; activities</span></span>
-        <span class="card-badge"><svg class="ic-sm"><use href="#i-eye"/></svg>View</span>
+        <span class="card-body"><span class="card-title">Facilities &amp; Sports</span><span class="card-sub">AC rooms, AI/STEM labs, pool &amp; bus</span></span>
+        <span class="card-badge"><svg class="ic-sm"><use href="#i-eye"/></svg>Open</span>
       </button>
-
-      <div class="accordion-card">
-        <button type="button" class="accordion-trigger" id="timing-toggle" aria-expanded="false" aria-controls="timing-panel">
-          <span class="card-icon"><svg class="ic"><use href="#i-clock"/></svg></span>
-          <span class="card-body"><span class="card-title">School Timetable &amp; Timing</span><span class="card-sub">Tap to view schedule + PDF</span></span>
-          <span class="chevron" aria-hidden="true"><svg class="ic-sm"><use href="#i-chev"/></svg></span>
-        </button>
-        <div class="accordion-panel" id="timing-panel" hidden>
-          <div class="timing-list" id="timing-list"></div>
-          <button type="button" class="btn btn-maroon-outline btn-block" data-pdf-key="timing"><svg class="ic"><use href="#i-eye"/></svg>View Timetable / Timing PDF</button>
-        </div>
-      </div>
-
-      <div class="accordion-card">
-        <button type="button" class="accordion-trigger" id="facilities-toggle" aria-expanded="false" aria-controls="facilities-panel">
-          <span class="card-icon"><svg class="ic"><use href="#i-school"/></svg></span>
-          <span class="card-body"><span class="card-title">Facilities Highlights</span><span class="card-sub">Hostel • Transport • Academics • Activities</span></span>
-          <span class="chevron" aria-hidden="true"><svg class="ic-sm"><use href="#i-chev"/></svg></span>
-        </button>
-        <div class="accordion-panel" id="facilities-panel" hidden>
-          <div class="facilities-grid" id="facilities-list"></div>
-        </div>
-      </div>
     </div>
 
     <div class="direct-grid">
@@ -139,8 +115,11 @@
   </section>
 
   <section id="inquiry-section" aria-labelledby="inquiry-heading" class="section inquiry-section">
-    <h2 id="inquiry-heading" class="section-title">Instant Admission Inquiry 2027-28</h2>
-    <p class="section-sub">Fill in 30 seconds — our admission counselor will contact you.</p>
+    <div class="inquiry-head">
+      <h2 id="inquiry-heading">Instant Admission Inquiry 2027-28</h2>
+      <p>Fill in 30 seconds — our admission counselor will contact you.</p>
+    </div>
+    <div class="inquiry-body">
     <p id="queue-notice" class="queue-notice" hidden></p>
 
     <form id="inquiry-form" class="inquiry-form" novalidate>
@@ -188,6 +167,7 @@
         <a id="success-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-block btn-lg"><svg class="ic"><use href="#i-chat"/></svg>Send via WhatsApp</a>
         <button type="button" id="new-inquiry-btn" class="btn btn-maroon-outline btn-block">Submit Another Inquiry</button>
       </div>
+    </div>
     </div>
   </section>
 
@@ -251,9 +231,9 @@
     <iframe id="led-yt" title="Standee Video" allow="autoplay; encrypted-media" hidden></iframe>
     <div class="led-bg-art" id="led-bg-art">
       <img src="gurukul-emblem.jpg" alt="Gurukul Emblem" class="led-emblem" width="84" height="84">
-      <p class="standee-event">Surat Shakotsav Exhibition</p>
+      <p class="standee-event">Admissions Open 2027-28</p>
       <h2 id="led-school">Shree Swaminarayan Gurukul International School, Bharuch</h2>
-      <p class="standee-addr">Admissions Open 2027-28 • NH-48, Mulad Chowk, Mandava-393001, Bharuch</p>
+      <p class="standee-addr">NH-48, Mulad Chowk, Mandava-393001, Bharuch</p>
     </div>
   </div>
 
@@ -275,7 +255,7 @@
   </div>
 </div>
 
-<script src="config.js?v=1.3.2"></script>
-<script src="app.js?v=1.3.2"></script>
+<script src="config.js?v=1.5.0"></script>
+<script src="app.js?v=1.5.0"></script>
 </body>
 </html>

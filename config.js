@@ -11,7 +11,7 @@ const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw6wCl
 const APP_CONFIG = {
   schoolName: "Shree Swaminarayan Gurukul International School, Bharuch",
   tagline: "Admissions Open 2027-28 | NH-48, Mulad Chowk, Mandava-393001, Bharuch",
-  eventBadge: "Surat Shakotsav Exhibition • Admissions 2027-28",
+  eventBadge: "",
   address: "NH-48, Mulad Chowk, Mandava, Bharuch-393001, Gujarat",
 
   // Real contact details from official brochure PDF
@@ -100,7 +100,7 @@ const APP_CONFIG = {
     { title: "21st Century Skills & Bus", desc: "Martial Arts, Design, Public Speaking, Fintech, Entrepreneurship & Day School bus transport." }
   ],
 
-  appVersion: "1.3.2"
+  appVersion: "1.5.0"
 };
 
 window.APP_CONFIG = APP_CONFIG;

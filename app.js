@@ -21,7 +21,7 @@ const icon=(id,c)=>{const s=document.createElementNS(SVGNS,"svg");s.setAttribute
 function init(){
   document.title=cfg.schoolName+" | Admissions 2027-28";
   $("school-name").textContent=$("footer-school").textContent=$("led-school").textContent=cfg.schoolName;
-  $("school-tagline").textContent=cfg.tagline;$("event-badge").textContent=cfg.eventBadge;$("footer-address").textContent=cfg.address;
+  $("school-tagline").textContent=cfg.tagline;if($("event-badge"))$("event-badge").textContent=cfg.eventBadge;$("footer-address").textContent=cfg.address;
   const tel="tel:"+String(cfg.phoneNumber||"").replace(/[^\d+]/g,"");
   $("hero-call-btn").href=$("call-btn").href=tel;$("phone-display").textContent=cfg.phoneDisplay;
   if(okUrl(cfg.officialWebsite)){$("website-btn").href=$("website-strip-link").href=cfg.officialWebsite;$("website-display").textContent=cfg.officialWebsite.replace(/^https?:\/\//i,"").replace(/\/$/,"");$("website-strip-text").textContent=cfg.officialWebsite}
@@ -30,10 +30,8 @@ function init(){
   $("whatsapp-btn").href=$("ph-wa-btn").href=waUrl(msg);
   const sr=$("social-row");sr.textContent="";
   (cfg.socialLinks||[]).forEach(x=>{if(!okUrl(x.url))return;const a=el("a","social-btn");a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";const n=x.name.toLowerCase();a.append(icon(n.includes("insta")?"i-ig":n.includes("face")?"i-fb":n.includes("you")?"i-yt":(n==="x"||n.includes("twit"))?"i-xl":"i-globe"),el("strong","",x.name));if(x.handle)a.append(el("span","",x.handle));sr.append(a)});
-  const tl=$("timing-list");tl.textContent="";
-  (cfg.schoolTimings||[]).forEach(t=>{const r=el("div","timing-row"),l=el("div");l.append(el("span","timing-group",t.group));if(t.note)l.append(el("span","timing-note",t.note));r.append(l,el("span","timing-time",t.time));tl.append(r)});
-  const fl=$("facilities-list");fl.textContent="";
-  (cfg.facilitiesSummary||[]).forEach(f=>{const c=el("div","facility-item");c.append(el("h4","",f.title),el("p","",f.desc));fl.append(c)});
+  const tl=$("timing-list");if(tl){tl.textContent="";(cfg.schoolTimings||[]).forEach(t=>{const r=el("div","timing-row"),l=el("div");l.append(el("span","timing-group",t.group));if(t.note)l.append(el("span","timing-note",t.note));r.append(l,el("span","timing-time",t.time));tl.append(r)})}
+  const fl=$("facilities-list");if(fl){fl.textContent="";(cfg.facilitiesSummary||[]).forEach(f=>{const c=el("div","facility-item");c.append(el("h4","",f.title),el("p","",f.desc));fl.append(c)})}
 }
 
 const pdfModal=$("pdf-modal"),pdfFrame=$("pdf-frame"),pdfLoader=$("pdf-loader"),pdfPh=$("pdf-placeholder"),contentStage=$("content-stage");
@@ -44,9 +42,16 @@ function loadContent(cb){
   s.onload=()=>{contentLoaded=true;cb()};s.onerror=()=>{$("pdf-loader").textContent="Unable to load content."};
   document.head.append(s);
 }
-function renderBuiltIn(kind){
+function renderBuiltIn(kind,rawPdfUrl){
   const C=window.SCHOOL_CONTENT;contentStage.textContent="";
   const wrap=el("div","doc-wrap");
+  const pdfSrc=embedUrl(rawPdfUrl);
+  if(pdfSrc&&kind!=="photos"){
+    const pb=el("button","doc-pdf-btn","View Original PDF Sheet (View Only)");
+    pb.type="button";
+    pb.onclick=()=>openDriveFrame($("pdf-modal-title").textContent,pdfSrc,false,kind,rawPdfUrl);
+    wrap.append(pb);
+  }
   if(kind==="intro"){
     const d=C.intro,h=el("div","doc-head");h.append(el("small","",d.badge),el("h4","",d.title));wrap.append(h);
     const stg=el("div","doc-stats");d.stats.forEach(s=>{const b=el("div","doc-stat");b.append(el("b","",s.value),el("span","",s.label));stg.append(b)});wrap.append(stg);
@@ -106,39 +111,45 @@ function renderBuiltIn(kind){
   contentStage.append(wrap);
   contentStage.hidden=false;pdfLoader.style.display="none";pdfFrame.classList.remove("ready");pdfPh.hidden=true;
 }
-function showViewerMsg(title,desc,showRetry,builtIn){
+function showViewerMsg(title,desc,showRetry,builtIn,rawUrl){
   pdfLoader.style.display="none";
   $("ph-title").textContent=title;
   $("ph-desc").textContent=desc;
   $("ph-retry-btn").hidden=!showRetry;
   const offBtn=$("ph-offline-btn");
   offBtn.hidden=!builtIn;
-  offBtn.onclick=()=>{if(builtIn)loadContent(()=>renderBuiltIn(builtIn))};
+  offBtn.onclick=()=>{if(builtIn)loadContent(()=>renderBuiltIn(builtIn,rawUrl))};
   pdfPh.hidden=false;
 }
-function openViewer(title,rawUrl,sub,isFolder,builtIn){
-  lastViewerArgs=[title,rawUrl,sub,isFolder,builtIn];
+function openDriveFrame(title,src,isFolder,builtIn,rawUrl){
+  if(frameTimer){clearTimeout(frameTimer);frameTimer=null}
+  pdfPh.hidden=true;contentStage.hidden=true;pdfLoader.style.display="flex";pdfLoader.textContent="Loading…";
+  pdfFrame.classList.remove("ready");pdfFrame.onload=null;
+  let done=false;
+  frameTimer=setTimeout(()=>{
+    if(!done)showViewerMsg(title+" is taking longer to load",isFolder?"The Google Drive folder may be Restricted or network is slow.":"Google Drive is slow on mobile data right now. Tap Quick Summary to view instantly!",true,builtIn,rawUrl);
+  },6000);
+  pdfFrame.onload=()=>{
+    done=true;if(frameTimer){clearTimeout(frameTimer);frameTimer=null}
+    pdfLoader.style.display="none";pdfPh.hidden=true;pdfFrame.classList.add("ready");
+  };
+  pdfFrame.src=src;
+}
+function openViewer(title,rawUrl,sub,isFolder,builtIn,preferInstant){
+  lastViewerArgs=[title,rawUrl,sub,isFolder,builtIn,false];
   if(frameTimer){clearTimeout(frameTimer);frameTimer=null}
   $("pdf-modal-title").textContent=title||"Preview";
   pdfPh.hidden=true;contentStage.hidden=true;pdfLoader.style.display="flex";pdfLoader.textContent="Loading…";
   pdfFrame.classList.remove("ready");pdfFrame.onload=null;
   const src=embedUrl(rawUrl);
-  if(builtIn==="photos"||(builtIn&&!src)){
+  if(builtIn&&(preferInstant||!src)){
     pdfFrame.removeAttribute("src");
-    loadContent(()=>renderBuiltIn(builtIn));
+    loadContent(()=>renderBuiltIn(builtIn,rawUrl));
   }else if(!src){
     pdfFrame.removeAttribute("src");
-    showViewerMsg((title||"Document")+" — Link Pending",(sub?sub+". ":"")+(isFolder?"Paste the Google Drive folder link in config.js (campusDrives).":"Paste the Google Drive share link in config.js (view-only mode, no download)."),false,builtIn);
+    showViewerMsg((title||"Document")+" — Link Pending",(sub?sub+". ":"")+(isFolder?"Paste the Google Drive folder link in config.js.":"Paste the Google Drive share link in config.js."),false,builtIn,rawUrl);
   }else{
-    let done=false;
-    frameTimer=setTimeout(()=>{
-      if(!done)showViewerMsg(title+" is taking longer to load",isFolder?"The Google Drive folder may be set to Restricted access (ask the owner to set 'Anyone with the link → Viewer') or the mobile network is slow.":"Google Drive may be slow right now or access is restricted.",true,builtIn);
-    },8000);
-    pdfFrame.onload=()=>{
-      done=true;if(frameTimer){clearTimeout(frameTimer);frameTimer=null}
-      pdfLoader.style.display="none";pdfPh.hidden=true;pdfFrame.classList.add("ready");
-    };
-    pdfFrame.src=src;
+    openDriveFrame(title,src,isFolder,builtIn,rawUrl);
   }
   pdfModal.hidden=false;document.body.style.overflow="hidden";$("close-pdf-btn").focus();
 }
@@ -239,9 +250,9 @@ function downloadQr(){
   const em=new Image();em.onload=()=>{x.drawImage(em,350,58,100,100);drawFinish()};em.onerror=drawFinish;em.src="gurukul-emblem.jpg";
 }
 
-[["timing-toggle","timing-panel"],["facilities-toggle","facilities-panel"]].forEach(([t,p])=>{$(t).onclick=()=>{const ex=$(t).getAttribute("aria-expanded")==="true";$(t).setAttribute("aria-expanded",String(!ex));$(p).hidden=ex}});
-document.querySelectorAll("[data-pdf-key]").forEach(b=>b.onclick=()=>{const e=cfg.pdfs&&cfg.pdfs[b.dataset.pdfKey];if(e)openViewer(e.title,e.driveUrl,e.subtitle,false,e.builtIn)});
-document.querySelectorAll("[data-drive-key]").forEach(b=>b.onclick=()=>{const e=cfg.campusDrives&&cfg.campusDrives[b.dataset.driveKey];if(e)openViewer(e.title,e.driveFolderUrl,e.subtitle,true,e.builtIn)});
+[["timing-toggle","timing-panel"],["facilities-toggle","facilities-panel"]].forEach(([t,p])=>{if(!$(t))return;$(t).onclick=()=>{const ex=$(t).getAttribute("aria-expanded")==="true";$(t).setAttribute("aria-expanded",String(!ex));$(p).hidden=ex}});
+document.querySelectorAll("[data-pdf-key]").forEach(b=>b.onclick=()=>{const k=b.dataset.pdfKey,e=cfg.pdfs&&cfg.pdfs[k];if(e)openViewer(e.title,e.driveUrl,e.subtitle,false,e.builtIn,k!=="brochure")});
+document.querySelectorAll("[data-drive-key]").forEach(b=>b.onclick=()=>{const e=cfg.campusDrives&&cfg.campusDrives[b.dataset.driveKey];if(e)openViewer(e.title,e.driveFolderUrl,e.subtitle,true,e.builtIn,true)});
 document.querySelectorAll("[data-led-mode]").forEach(b=>b.onclick=()=>setLedMode(b.dataset.ledMode));
 $("close-pdf-btn").onclick=closePdf;
 $("open-qr-btn").onclick=()=>{qrModal.hidden=false;document.body.style.overflow="hidden";toggleCtrls(false);setupConfigVideo();renderQr(location.href.split("#")[0])};
@@ -262,5 +273,7 @@ document.addEventListener("keydown",e=>{
 });
 
 init();syncNetUI();flushQueue();
+// Preload tiny 3 KB content.js silently right after paint for 0 ms instant clicks
+setTimeout(()=>loadContent(()=>{}),250);
 if("serviceWorker"in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 })();
