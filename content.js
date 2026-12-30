@@ -5,24 +5,16 @@
  */
 window.SCHOOL_CONTENT = {
   intro: {
-    badge: "Shree Swaminarayan Gurukul Rajkot Sansthan",
-    title: "Gurukul Introduction",
+    badge: "",
+    title: "Introduction",
     paragraphs: [
-      "Gurukul is a very ancient educational system of India. When India was called the \"Golden Bird\" (Sone ki Chidiya), almost every village had a Gurukul nurturing values and wisdom.",
-      "When India gained independence in 1947, Gurudev Shastriji Maharaj Shri Dharmajivandasji Swami—honored with the title \"Sadvidya Saddharmarakshak\" by the scholars of Kashi—envisioned creating ideal citizens and an ideal society through Gurukul education.",
-      "Starting in Rajkot in 1947 with just 7 students, today after 78 years there are approximately 67 branches across 6 continents—including India, USA, Canada, UK, Australia, Africa, and Germany—with more than 42,000 students studying together.",
-      "Through CBSE modern education led by well-qualified teachers and trained coaches, Gurukul focuses on holistic child development uniting Vidya, Sadvidya, and Brahmavidya.",
-      "Now, on the holy banks of Mother Narmada—upon the sacred Tapasthali of Markandeya Rishi, who performed the naming ceremony of Lord Shri Swaminarayan—a vast 10-acre peaceful, natural campus is starting: Shree Swaminarayan Gurukul International School, Bharuch."
-    ],
-    stats: [
-      { value: "1947", label: "Established" },
-      { value: "67+", label: "Branches Worldwide" },
-      { value: "42,000+", label: "Students" },
-      { value: "10 Acres", label: "Bharuch Campus" }
-    ],
-    admissions: [
-      "Standards 1 to 8 — Day School (Up-down)",
-      "Standards 5 to 8 — Hostel (Residential)"
+      "Gurukul is a very ancient educational system for the country of India. When India was called the \"Golden Bird\" (Sone ki Chidiya), there was not a single village in India that did not have a Gurukul.",
+      "However, with the aim of destroying our culture, foreign invaders began to dismantle the Gurukuls, and the people of our India gradually began to forget our Indian culture.",
+      "When India became independent in the year 1947, along with that freedom, a great personality of the Swaminarayan Sect—who was honored with the title of \"Sadvidya Saddharmarakshak\" by the scholars of Kashi—Gurudev Shastriji Maharaj Shri Dharmajivandasji Swami, had a thought in his heart. He felt that while India had become free, the independent nation would need ideal citizens. To create ideal citizens and an ideal society, Swami started the Gurukul.",
+      "First, in 1947, the Gurukul had a holy beginning in Rajkot with 7 students. Today, at the end of 78 years, there are approximately 67 branches of the Gurukul across 6 continents of the world, including India as well as the USA, Canada, UK, Australia, Africa, Germany, and other countries. More than 42,000 students are studying together.",
+      "In the Gurukul, through CBSE modern education with Well-Qualified Teachers & Trained Coaches, an effort is being made for the holistic development of the child along with Vidya, Sadvidya, and Brahmavidya.",
+      "Now, on the holy banks of Mother Narmada, upon the sacred land which is the penance grove (Tapasthali) of Markandeya Rishi—who performed the naming ceremony of Lord Shri Swaminarayan—in a vast 10-acre area where there is no touch of the world's noise, and amidst a peaceful, natural, and scenic environment:",
+      "A new branch of Shri Swaminarayan Gurukul Rajkot Sansthan, \"Shri Swaminarayan Gurukul International School-Bharuch,\" is being started."
     ],
     office: "Office Time: 9:00 AM to 5:00 PM • Contact: +91 9000 300 580 • bharuch@sgrs.school"
   },

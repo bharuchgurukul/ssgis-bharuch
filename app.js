@@ -20,7 +20,7 @@ const icon=(id,c)=>{const s=document.createElementNS(SVGNS,"svg");s.setAttribute
 
 function init(){
   document.title=cfg.schoolName+" | Admissions 2027-28";
-  $("school-name").textContent=$("footer-school").textContent=$("led-school").textContent=cfg.schoolName;
+  $("school-name").textContent=$("footer-school").textContent=cfg.schoolName;
   $("school-tagline").textContent=cfg.tagline;if($("event-badge"))$("event-badge").textContent=cfg.eventBadge;$("footer-address").textContent=cfg.address;
   const tel="tel:"+String(cfg.phoneNumber||"").replace(/[^\d+]/g,"");
   $("hero-call-btn").href=$("call-btn").href=tel;$("phone-display").textContent=cfg.phoneDisplay;
@@ -53,11 +53,10 @@ function renderBuiltIn(kind,rawPdfUrl){
     wrap.append(pb);
   }
   if(kind==="intro"){
-    const d=C.intro,h=el("div","doc-head");h.append(el("small","",d.badge),el("h4","",d.title));wrap.append(h);
-    const stg=el("div","doc-stats");d.stats.forEach(s=>{const b=el("div","doc-stat");b.append(el("b","",s.value),el("span","",s.label));stg.append(b)});wrap.append(stg);
-    const pc=el("div","doc-card");d.paragraphs.forEach(t=>pc.append(el("p","",t)));wrap.append(pc);
-    const ac=el("div","doc-card");ac.append(el("h5","","Admissions Open (2027-28)"));const ul=el("ul","doc-list");d.admissions.forEach(t=>ul.append(el("li","",t)));ac.append(ul);wrap.append(ac);
-    wrap.append(el("div","doc-office",d.office));
+    const d=C.intro,pc=el("div","doc-card");
+    pc.append(el("h5","",d.title));
+    d.paragraphs.forEach(t=>pc.append(el("p","",t)));
+    wrap.append(pc,el("div","doc-office",d.office));
   }else if(kind==="facilities"){
     const d=C.facilities,h=el("div","doc-head");h.append(el("small","",d.badge),el("h4","",d.title));wrap.append(h);
     const mkList=(t,arr)=>{const c=el("div","doc-card");c.append(el("h5","",t));const u=el("ul","doc-list");arr.forEach(i=>u.append(el("li","",i)));c.append(u);return c};
@@ -185,12 +184,12 @@ const showOk=(d,note)=>{form.hidden=true;$("success-message").textContent=note;$
 $("mobile").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,10));
 form.addEventListener("submit",e=>{
   e.preventDefault();if(busy||$("website-hp").value.trim())return;
-  const fIds=["parentName","studentName","grade","mobile","schoolingType","city"];
+  const fIds=["studentName","parentName","grade","mobile","schoolingType","city"];
   fIds.forEach(k=>$("err-"+k).textContent="");st.hidden=true;
-  const d={parentName:clean($("parentName").value,80),studentName:clean($("studentName").value,80),grade:clean($("grade").value,40),mobile:$("mobile").value.replace(/\D/g,"").slice(0,10),schoolingType:clean($("schoolingType").value,50),city:clean($("city").value,80),source:"Surat Shakotsav Exhibition",submittedAt:new Date().toISOString()};
+  const d={studentName:clean($("studentName").value,80),parentName:clean($("parentName").value,80),grade:clean($("grade").value,40),mobile:$("mobile").value.replace(/\D/g,"").slice(0,10),schoolingType:clean($("schoolingType").value,50),city:clean($("city").value,80),source:"SSGIS Bharuch Portal",submittedAt:new Date().toISOString()};
   let ok=true;
-  if(d.parentName.length<2){$("err-parentName").textContent="Enter parent's full name.";ok=false}
   if(d.studentName.length<2){$("err-studentName").textContent="Enter student's full name.";ok=false}
+  if(d.parentName.length<2){$("err-parentName").textContent="Enter parent's full name.";ok=false}
   if(!d.grade){$("err-grade").textContent="Select a grade/class.";ok=false}
   if(!/^[6-9]\d{9}$/.test(d.mobile)){$("err-mobile").textContent="Enter valid 10-digit Indian mobile number.";ok=false}
   if(!d.schoolingType){$("err-schoolingType").textContent="Select Day School or Hostel.";ok=false}
@@ -206,75 +205,12 @@ form.addEventListener("submit",e=>{
     .catch(()=>{const q=getQ();q.push(d);setQ(q);syncNetUI();showOk(d,"Network is slow/busy — saved safely on your phone and will auto-retry. Tap 'Send via WhatsApp' below for instant contact!")})
     .finally(()=>{busy=false;subBtn.disabled=false;subBtn.textContent="Submit Admission Inquiry"});
 });
-$("new-inquiry-btn").onclick=()=>{form.reset();["parentName","studentName","grade","mobile","schoolingType","city"].forEach(k=>$("err-"+k).textContent="");st.hidden=true;okCard.hidden=true;form.hidden=false};
+$("new-inquiry-btn").onclick=()=>{form.reset();["studentName","parentName","grade","mobile","schoolingType","city"].forEach(k=>$("err-"+k).textContent="");st.hidden=true;okCard.hidden=true;form.hidden=false};
 
-// LED Standee & Live QR Mode
-const qrModal=$("qr-modal"),ledVid=$("led-video"),ledYt=$("led-yt"),ledBg=$("led-bg-art");
-let qrLoaded=false,qrUrl="",localVidUrl="";
-function loadQr(cb){if(qrLoaded&&window.MiniQR)return cb();const s=el("script");s.src="qr.js?v="+encodeURIComponent(cfg.appVersion||"1.1.0");s.onload=()=>{qrLoaded=true;cb()};s.onerror=()=>{$("qr-code-container").textContent="QR load failed"};document.head.append(s)}
-function renderQr(u){qrUrl=u;$("qr-url-display").textContent=$("qr-custom-url").value=u;const box=$("qr-code-container");box.textContent="…";loadQr(()=>{try{const svg=window.MiniQR.createSVG(u,{size:320,margin:3,fg:"#2A060B",bg:"#FFFFFF"});box.textContent="";box.append(svg)}catch(_){box.textContent="URL too long"}})}
-function setLedMode(mode){
-  ["mode-center","mode-split","mode-br","mode-bl"].forEach(m=>qrModal.classList.remove(m));
-  qrModal.classList.add(mode);
-  document.querySelectorAll("[data-led-mode]").forEach(b=>b.classList.toggle("active",b.dataset.ledMode===mode));
-}
-function setupConfigVideo(){
-  const v=String(cfg.standeeVideoUrl||"").trim();if(!v||localVidUrl)return;
-  const yt=ytEmbed(v);
-  if(yt){ledYt.src=yt;ledYt.hidden=false;ledBg.hidden=true;ledVid.hidden=true}
-  else if(okUrl(v)){ledVid.src=v;ledVid.hidden=false;ledBg.hidden=true;ledYt.hidden=true}
-}
-$("led-video-input").addEventListener("change",e=>{
-  const f=e.target.files&&e.target.files[0];if(!f)return;
-  if(localVidUrl)URL.revokeObjectURL(localVidUrl);
-  localVidUrl=URL.createObjectURL(f);ledYt.hidden=true;ledYt.removeAttribute("src");ledBg.hidden=true;
-  ledVid.src=localVidUrl;ledVid.hidden=false;ledVid.play().catch(()=>{});
-  if(qrModal.classList.contains("mode-center"))setLedMode("mode-split");
-});
-function toggleCtrls(hide){
-  $("led-controls").hidden=hide;$("led-url-bar").hidden=hide;$("led-restore-btn").hidden=!hide;
-  qrModal.classList.toggle("controls-hidden",hide);
-}
-function closeQr(){qrModal.hidden=true;document.body.style.overflow="";if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});ledYt.removeAttribute("src");ledYt.hidden=true;ledVid.pause()}
-function downloadQr(){
-  if(!window.MiniQR||!qrUrl)return;
-  const c=el("canvas");c.width=800;c.height=1060;const x=c.getContext("2d");
-  const drawFinish=()=>{
-    x.fillStyle="#6B0F1A";x.font="bold 36px Arial,sans-serif";x.fillText("Scan for Admission Info 2027-28",400,938);
-    x.fillStyle="#5C4B4D";x.font="20px Arial,sans-serif";x.fillText(qrUrl.slice(0,62),400,982);
-    const a=el("a");a.download="SSGIS-Bharuch-LED-QR.png";a.href=c.toDataURL("image/png");a.click();
-  };
-  x.fillStyle="#FFFFFF";x.fillRect(0,0,800,1060);
-  x.strokeStyle="#6B0F1A";x.lineWidth=18;x.strokeRect(18,18,764,1024);
-  x.strokeStyle="#C89B3C";x.lineWidth=6;x.strokeRect(38,38,724,984);
-  x.textAlign="center";x.fillStyle="#4A0710";x.font="bold 30px Arial,sans-serif";
-  x.fillText("Shree Swaminarayan Gurukul",400,188);x.fillText("International School, Bharuch",400,226);
-  const q=window.MiniQR.createCanvas(qrUrl,{size:620,margin:3,fg:"#2A060B",bg:"#FFFFFF"});
-  x.drawImage(q,90,256,620,620);
-  const em=new Image();em.onload=()=>{x.drawImage(em,350,58,100,100);drawFinish()};em.onerror=drawFinish;em.src="gurukul-emblem.jpg";
-}
-
-[["timing-toggle","timing-panel"],["facilities-toggle","facilities-panel"]].forEach(([t,p])=>{if(!$(t))return;$(t).onclick=()=>{const ex=$(t).getAttribute("aria-expanded")==="true";$(t).setAttribute("aria-expanded",String(!ex));$(p).hidden=ex}});
 document.querySelectorAll("[data-pdf-key]").forEach(b=>b.onclick=()=>{const k=b.dataset.pdfKey,e=cfg.pdfs&&cfg.pdfs[k];if(e)openViewer(e.title,e.driveUrl,e.subtitle,false,e.builtIn,k!=="brochure")});
 document.querySelectorAll("[data-drive-key]").forEach(b=>b.onclick=()=>{const e=cfg.campusDrives&&cfg.campusDrives[b.dataset.driveKey];if(e)openViewer(e.title,e.driveFolderUrl,e.subtitle,true,e.builtIn,true)});
-document.querySelectorAll("[data-led-mode]").forEach(b=>b.onclick=()=>setLedMode(b.dataset.ledMode));
 $("close-pdf-btn").onclick=closePdf;
-$("open-qr-btn").onclick=()=>{qrModal.hidden=false;document.body.style.overflow="hidden";toggleCtrls(false);setupConfigVideo();renderQr(location.href.split("#")[0])};
-$("close-qr-btn").onclick=closeQr;$("print-qr-btn").onclick=()=>window.print();$("download-qr-btn").onclick=downloadQr;
-$("led-hide-btn").onclick=()=>toggleCtrls(true);$("led-restore-btn").onclick=()=>toggleCtrls(false);
-$("led-fs-btn").onclick=()=>{if(!document.fullscreenElement)qrModal.requestFullscreen&&qrModal.requestFullscreen().catch(()=>{});else document.exitFullscreen().catch(()=>{})};
-$("qr-refresh-btn").onclick=()=>{const v=$("qr-custom-url").value.trim();if(okUrl(v))renderQr(v)};
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){if(!pdfModal.hidden)closePdf();else if(!qrModal.hidden)closeQr()}
-  if(!qrModal.hidden&&document.activeElement.tagName!=="INPUT"){
-    if(e.key==="1")setLedMode("mode-center");
-    else if(e.key==="2")setLedMode("mode-split");
-    else if(e.key==="3")setLedMode("mode-br");
-    else if(e.key==="4")setLedMode("mode-bl");
-    else if(e.key.toLowerCase()==="h")toggleCtrls(!$("led-controls").hidden);
-    else if(e.key.toLowerCase()==="f")$("led-fs-btn").click();
-  }
-});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pdfModal.hidden)closePdf()});
 
 init();syncNetUI();flushQueue();
 // Preload tiny 3 KB content.js silently right after paint for 0 ms instant clicks

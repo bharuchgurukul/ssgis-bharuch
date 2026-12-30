@@ -1,5 +1,5 @@
 /**
- * Shree Swaminarayan Gurukul International School, Bharuch — Config
+ * Shree Swaminarayan Gurukul International School-Bharuch — Config
  * Real contacts, social links & Campus Google Drive folders are configured!
  *
  * View-only Google Drive reminder:
@@ -9,7 +9,7 @@
 const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw6wClsaYO4OE2_Sq-JdcCbNuZmGC9WkEWGDVPuomL7QFzVul5HhlGqHuc-olfsfoZDSw/exec";
 
 const APP_CONFIG = {
-  schoolName: "Shree Swaminarayan Gurukul International School, Bharuch",
+  schoolName: "Shree Swaminarayan Gurukul International School-Bharuch",
   tagline: "Admissions Open 2027-28 | NH-48, Mulad Chowk, Mandava-393001, Bharuch",
   eventBadge: "",
   address: "NH-48, Mulad Chowk, Mandava, Bharuch-393001, Gujarat",
@@ -25,8 +25,7 @@ const APP_CONFIG = {
   // Google Apps Script Web App URL (ends in /exec)
   googleSheetWebhookUrl: GOOGLE_SHEET_WEBHOOK_URL,
 
-  // Real View-Only Google Drive PDFs (verified public, NO download button!)
-  // builtIn content stays as instant offline backup if Drive is slow in crowds.
+  // Only School Brochure uses a PDF link; Introduction, Time Table & Prasad Menu open instantly as pure text/tables (no PDF).
   pdfs: {
     brochure: {
       title: "School Brochure (2027-28)",
@@ -35,22 +34,22 @@ const APP_CONFIG = {
       driveUrl: "https://drive.google.com/file/d/1aXprkkemusAwZ_hTYJtOVKeVcBiLE6bE/view?usp=sharing"
     },
     introduction: {
-      title: "Gurukul Introduction",
-      subtitle: "Since 1947 • 67 branches • 42,000+ students",
+      title: "Introduction",
+      subtitle: "Instant view",
       builtIn: "intro",
-      driveUrl: "https://drive.google.com/file/d/1W5PoY6MZ2qwOY07ZxAhS-B6u5I6TV3pE/view?usp=sharing"
+      driveUrl: ""
     },
     timing: {
-      title: "Time Table 2027-28",
+      title: "Time Table",
       subtitle: "Day Scholar & Residential (Hostel) schedule",
       builtIn: "timetable",
-      driveUrl: "https://drive.google.com/file/d/1dUds5mZJoqsN-1-qMy6JE4LnsRpxA2gU/view?usp=sharing"
+      driveUrl: ""
     },
     foodMenu: {
-      title: "Prasad Menu (Satvik Meals)",
+      title: "Prasad / Food Menu",
       subtitle: "Weekly Breakfast, Lunch, Snack, Dinner & Night Milk",
       builtIn: "menu",
-      driveUrl: "https://drive.google.com/file/d/1RB7l7v1aTGaIAcJsz2s0c8bUSTpSpqJx/view?usp=sharing"
+      driveUrl: ""
     },
     pamphlet: {
       title: "Facilities & Sports Guide",
@@ -100,7 +99,7 @@ const APP_CONFIG = {
     { title: "21st Century Skills & Bus", desc: "Martial Arts, Design, Public Speaking, Fintech, Entrepreneurship & Day School bus transport." }
   ],
 
-  appVersion: "1.5.1"
+  appVersion: "1.6.1"
 };
 
 window.APP_CONFIG = APP_CONFIG;
