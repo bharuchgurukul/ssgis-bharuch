@@ -9,7 +9,12 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ari
 .hero{position:relative;background:linear-gradient(155deg,var(--md),var(--m) 58%,var(--mm));color:var(--w);text-align:center;padding:24px 0 26px;border-bottom:4px solid var(--g);overflow:hidden}
 .hero-ornament{position:absolute;inset:0;background-image:radial-gradient(rgba(229,193,88,.12) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
 .hero-inner{position:relative;z-index:1}
-.emblem{display:block;margin:0 auto 10px}
+.hero-logo-card{display:inline-block;background:#fff;border:2.5px solid var(--gb);border-radius:14px;padding:7px 14px;margin:0 auto 12px;box-shadow:0 6px 18px rgba(0,0,0,.22);max-width:92%}
+.hero-logo{display:block;width:min(76vw,300px);height:auto}
+.led-emblem{display:block;margin:0 auto 10px;width:84px;height:84px;border-radius:50%;border:3px solid var(--gb);background:#fff;padding:4px;object-fit:contain}
+.qr-card-emblem{display:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--g);background:#fff;padding:2px;object-fit:contain;flex-shrink:0}
+.mode-center .qr-card-emblem{display:block}
+.ph-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
 .event-pill,.standee-event{display:inline-block;margin:0 0 10px;padding:4px 12px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--md);background:var(--gb);border-radius:999px}
 .school-title{margin:0;font-size:clamp(1.3rem,5vw,1.85rem);line-height:1.2;font-weight:800}
 .school-tagline{margin:10px auto 0;max-width:540px;font-size:.94rem;color:var(--gs)}
@@ -96,7 +101,8 @@ body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ari
 .view-only-pill{padding:2px 8px;border-radius:999px;background:var(--gb);color:var(--md);font-size:.7rem;font-weight:800;text-transform:uppercase;flex-shrink:0}
 .icon-btn{width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:var(--w);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .pdf-viewer-stage{position:relative;flex:1;background:#2C2627;overflow:hidden}
-.pdf-viewer-stage iframe{width:100%;height:100%;border:0;background:#fff}
+.pdf-viewer-stage iframe{position:relative;z-index:2;width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .2s ease}
+.pdf-viewer-stage iframe.ready{opacity:1}
 .drive-popout-shield{position:absolute;top:0;right:0;width:68px;height:58px;z-index:3}
 .viewer-loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gs);font-weight:700;pointer-events:none}
 .viewer-placeholder{position:absolute;inset:0;background:var(--iv);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;z-index:5}

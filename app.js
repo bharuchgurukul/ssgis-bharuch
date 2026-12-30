@@ -37,10 +37,10 @@ function init(){
 }
 
 const pdfModal=$("pdf-modal"),pdfFrame=$("pdf-frame"),pdfLoader=$("pdf-loader"),pdfPh=$("pdf-placeholder"),contentStage=$("content-stage");
-let contentLoaded=false;
+let contentLoaded=false,frameTimer=null,lastViewerArgs=null;
 function loadContent(cb){
   if(contentLoaded&&window.SCHOOL_CONTENT)return cb();
-  const s=el("script");s.src="content.js?v="+encodeURIComponent(cfg.appVersion||"1.2.0");
+  const s=el("script");s.src="content.js?v="+encodeURIComponent(cfg.appVersion||"1.3.0");
   s.onload=()=>{contentLoaded=true;cb()};s.onerror=()=>{$("pdf-loader").textContent="Unable to load content."};
   document.head.append(s);
 }
@@ -90,27 +90,46 @@ function renderBuiltIn(kind){
     drawDay(today);wrap.append(tabs,body);
   }
   contentStage.append(wrap);
-  contentStage.hidden=false;pdfLoader.style.display="none";pdfFrame.style.display="none";pdfPh.hidden=true;
+  contentStage.hidden=false;pdfLoader.style.display="none";pdfFrame.classList.remove("ready");pdfPh.hidden=true;
+}
+function showViewerMsg(title,desc,showRetry,builtIn){
+  pdfLoader.style.display="none";
+  $("ph-title").textContent=title;
+  $("ph-desc").textContent=desc;
+  $("ph-retry-btn").hidden=!showRetry;
+  const offBtn=$("ph-offline-btn");
+  offBtn.hidden=!builtIn;
+  offBtn.onclick=()=>{if(builtIn)loadContent(()=>renderBuiltIn(builtIn))};
+  pdfPh.hidden=false;
 }
 function openViewer(title,rawUrl,sub,isFolder,builtIn){
+  lastViewerArgs=[title,rawUrl,sub,isFolder,builtIn];
+  if(frameTimer){clearTimeout(frameTimer);frameTimer=null}
   $("pdf-modal-title").textContent=title||"Preview";
-  pdfPh.hidden=true;contentStage.hidden=true;pdfLoader.style.display="flex";pdfFrame.style.display="none";
+  pdfPh.hidden=true;contentStage.hidden=true;pdfLoader.style.display="flex";pdfLoader.textContent="Loading…";
+  pdfFrame.classList.remove("ready");pdfFrame.onload=null;
   const src=embedUrl(rawUrl);
   if(builtIn&&!src){
     pdfFrame.removeAttribute("src");
     loadContent(()=>renderBuiltIn(builtIn));
   }else if(!src){
-    pdfFrame.removeAttribute("src");pdfLoader.style.display="none";
-    $("ph-title").textContent=(title||"Link")+" — Link Pending";
-    $("ph-desc").textContent=(sub?sub+". ":"")+(isFolder?"Paste the Google Drive folder link in config.js (campusDrives).":"Paste the Google Drive share link in config.js (view-only mode, no download).");
-    pdfPh.hidden=false;
+    pdfFrame.removeAttribute("src");
+    showViewerMsg((title||"Document")+" — Link Pending",(sub?sub+". ":"")+(isFolder?"Paste the Google Drive folder link in config.js (campusDrives).":"Paste the Google Drive share link in config.js (view-only mode, no download)."),false,builtIn);
   }else{
-    pdfFrame.onload=()=>{pdfLoader.style.display="none";pdfFrame.style.display="block"};
+    let done=false;
+    frameTimer=setTimeout(()=>{
+      if(!done)showViewerMsg(title+" is taking longer to load",isFolder?"The Google Drive folder may be set to Restricted access (ask the owner to set 'Anyone with the link → Viewer') or the mobile network is slow.":"Google Drive may be slow right now or access is restricted.",true,builtIn);
+    },8000);
+    pdfFrame.onload=()=>{
+      done=true;if(frameTimer){clearTimeout(frameTimer);frameTimer=null}
+      pdfLoader.style.display="none";pdfPh.hidden=true;pdfFrame.classList.add("ready");
+    };
     pdfFrame.src=src;
   }
   pdfModal.hidden=false;document.body.style.overflow="hidden";$("close-pdf-btn").focus();
 }
-const closePdf=()=>{pdfModal.hidden=true;pdfFrame.removeAttribute("src");contentStage.hidden=true;document.body.style.overflow=""};
+const closePdf=()=>{if(frameTimer){clearTimeout(frameTimer);frameTimer=null}pdfModal.hidden=true;pdfFrame.classList.remove("ready");pdfFrame.removeAttribute("src");contentStage.hidden=true;document.body.style.overflow=""};
+$("ph-retry-btn").onclick=()=>{if(lastViewerArgs)openViewer.apply(null,lastViewerArgs)};
 pdfModal.addEventListener("contextmenu",e=>e.preventDefault());
 
 // Offline Queue for weak 20,000-crowd networks
@@ -133,17 +152,19 @@ window.addEventListener("online",()=>{syncNetUI();flushQueue()});
 window.addEventListener("offline",syncNetUI);
 
 const form=$("inquiry-form"),subBtn=$("submit-btn"),st=$("form-status"),okCard=$("inquiry-success");let busy=false;
-const showOk=(d,note)=>{form.hidden=true;$("success-message").textContent=note;$("success-wa-btn").href=waUrl("Namaste! Admission Inquiry (2027-28) — Surat Shakotsav\nSchool: "+cfg.schoolName+"\nParent: "+d.parentName+"\nStudent: "+d.studentName+"\nGrade: "+d.grade+"\nMobile: "+d.mobile+"\nCity: "+d.city);okCard.hidden=false;okCard.scrollIntoView({behavior:"smooth",block:"center"})};
+const showOk=(d,note)=>{form.hidden=true;$("success-message").textContent=note;$("success-wa-btn").href=waUrl("Namaste! Admission Inquiry (2027-28) — Surat Shakotsav\nSchool: "+cfg.schoolName+"\nParent: "+d.parentName+"\nStudent: "+d.studentName+"\nGrade: "+d.grade+"\nPreference: "+d.schoolingType+"\nMobile: "+d.mobile+"\nCity: "+d.city);okCard.hidden=false;okCard.scrollIntoView({behavior:"smooth",block:"center"})};
 $("mobile").addEventListener("input",e=>e.target.value=e.target.value.replace(/\D/g,"").slice(0,10));
 form.addEventListener("submit",e=>{
   e.preventDefault();if(busy||$("website-hp").value.trim())return;
-  ["parentName","studentName","grade","mobile","city"].forEach(k=>$("err-"+k).textContent="");st.hidden=true;
-  const d={parentName:clean($("parentName").value,80),studentName:clean($("studentName").value,80),grade:clean($("grade").value,40),mobile:$("mobile").value.replace(/\D/g,"").slice(0,10),city:clean($("city").value,80),source:"Surat Shakotsav Exhibition",submittedAt:new Date().toISOString()};
+  const fIds=["parentName","studentName","grade","mobile","schoolingType","city"];
+  fIds.forEach(k=>$("err-"+k).textContent="");st.hidden=true;
+  const d={parentName:clean($("parentName").value,80),studentName:clean($("studentName").value,80),grade:clean($("grade").value,40),mobile:$("mobile").value.replace(/\D/g,"").slice(0,10),schoolingType:clean($("schoolingType").value,50),city:clean($("city").value,80),source:"Surat Shakotsav Exhibition",submittedAt:new Date().toISOString()};
   let ok=true;
   if(d.parentName.length<2){$("err-parentName").textContent="Enter parent's full name.";ok=false}
   if(d.studentName.length<2){$("err-studentName").textContent="Enter student's full name.";ok=false}
   if(!d.grade){$("err-grade").textContent="Select a grade/class.";ok=false}
   if(!/^[6-9]\d{9}$/.test(d.mobile)){$("err-mobile").textContent="Enter valid 10-digit Indian mobile number.";ok=false}
+  if(!d.schoolingType){$("err-schoolingType").textContent="Select Day School or Hostel.";ok=false}
   if(d.city.length<2){$("err-city").textContent="Enter city or area.";ok=false}
   if(!ok){st.textContent="Please correct the highlighted fields.";st.hidden=false;return}
   try{if(Date.now()-Number(sessionStorage.getItem("ssgis_ts")||0)<8000){st.textContent="Please wait a few seconds before submitting again.";st.hidden=false;return}}catch(_){}
@@ -156,7 +177,7 @@ form.addEventListener("submit",e=>{
     .catch(()=>{const q=getQ();q.push(d);setQ(q);syncNetUI();showOk(d,"Network is slow/busy — saved safely on your phone and will auto-retry. Tap 'Send via WhatsApp' below for instant contact!")})
     .finally(()=>{busy=false;subBtn.disabled=false;subBtn.textContent="Submit Admission Inquiry"});
 });
-$("new-inquiry-btn").onclick=()=>{form.reset();["parentName","studentName","grade","mobile","city"].forEach(k=>$("err-"+k).textContent="");st.hidden=true;okCard.hidden=true;form.hidden=false};
+$("new-inquiry-btn").onclick=()=>{form.reset();["parentName","studentName","grade","mobile","schoolingType","city"].forEach(k=>$("err-"+k).textContent="");st.hidden=true;okCard.hidden=true;form.hidden=false};
 
 // LED Standee & Live QR Mode
 const qrModal=$("qr-modal"),ledVid=$("led-video"),ledYt=$("led-yt"),ledBg=$("led-bg-art");
@@ -188,17 +209,20 @@ function toggleCtrls(hide){
 function closeQr(){qrModal.hidden=true;document.body.style.overflow="";if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});ledYt.removeAttribute("src");ledYt.hidden=true;ledVid.pause()}
 function downloadQr(){
   if(!window.MiniQR||!qrUrl)return;
-  const c=el("canvas");c.width=800;c.height=980;const x=c.getContext("2d");
-  x.fillStyle="#FFFFFF";x.fillRect(0,0,800,980);
-  x.strokeStyle="#6B0F1A";x.lineWidth=18;x.strokeRect(18,18,764,944);
-  x.strokeStyle="#C89B3C";x.lineWidth=6;x.strokeRect(38,38,724,904);
+  const c=el("canvas");c.width=800;c.height=1060;const x=c.getContext("2d");
+  const drawFinish=()=>{
+    x.fillStyle="#6B0F1A";x.font="bold 36px Arial,sans-serif";x.fillText("Scan for Admission Info 2027-28",400,938);
+    x.fillStyle="#5C4B4D";x.font="20px Arial,sans-serif";x.fillText(qrUrl.slice(0,62),400,982);
+    const a=el("a");a.download="SSGIS-Bharuch-LED-QR.png";a.href=c.toDataURL("image/png");a.click();
+  };
+  x.fillStyle="#FFFFFF";x.fillRect(0,0,800,1060);
+  x.strokeStyle="#6B0F1A";x.lineWidth=18;x.strokeRect(18,18,764,1024);
+  x.strokeStyle="#C89B3C";x.lineWidth=6;x.strokeRect(38,38,724,984);
   x.textAlign="center";x.fillStyle="#4A0710";x.font="bold 30px Arial,sans-serif";
-  x.fillText("Shree Swaminarayan Gurukul",400,104);x.fillText("International School, Bharuch",400,142);
+  x.fillText("Shree Swaminarayan Gurukul",400,188);x.fillText("International School, Bharuch",400,226);
   const q=window.MiniQR.createCanvas(qrUrl,{size:620,margin:3,fg:"#2A060B",bg:"#FFFFFF"});
-  x.drawImage(q,90,175,620,620);
-  x.fillStyle="#6B0F1A";x.font="bold 36px Arial,sans-serif";x.fillText("Scan for Admission Info 2027-28",400,858);
-  x.fillStyle="#5C4B4D";x.font="20px Arial,sans-serif";x.fillText(qrUrl.slice(0,62),400,900);
-  const a=el("a");a.download="SSGIS-Bharuch-LED-QR.png";a.href=c.toDataURL("image/png");a.click();
+  x.drawImage(q,90,256,620,620);
+  const em=new Image();em.onload=()=>{x.drawImage(em,350,58,100,100);drawFinish()};em.onerror=drawFinish;em.src="assets/gurukul-emblem.jpg";
 }
 
 [["timing-toggle","timing-panel"],["facilities-toggle","facilities-panel"]].forEach(([t,p])=>{$(t).onclick=()=>{const ex=$(t).getAttribute("aria-expanded")==="true";$(t).setAttribute("aria-expanded",String(!ex));$(p).hidden=ex}});

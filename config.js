@@ -6,7 +6,7 @@
  * Share -> "Anyone with the link" -> "Viewer" -> Settings Gear -> UNCHECK
  * "Viewers and commenters can see the option to download, print, and copy".
  */
-const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbw6wClsaYO4OE2_Sq-JdcCbNuZmGC9WkEWGDVPuomL7QFzVul5HhlGqHuc-olfsfoZDSw/exec/exec";
+const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw6wClsaYO4OE2_Sq-JdcCbNuZmGC9WkEWGDVPuomL7QFzVul5HhlGqHuc-olfsfoZDSw/exec";
 
 const APP_CONFIG = {
   schoolName: "Shree Swaminarayan Gurukul International School, Bharuch",
@@ -25,14 +25,39 @@ const APP_CONFIG = {
   // Google Apps Script Web App URL (ends in /exec)
   googleSheetWebhookUrl: GOOGLE_SHEET_WEBHOOK_URL,
 
-  // View-only documents (built-in instant offline content is ALREADY loaded from content.js!
-  // If you also upload separate PDFs to Drive, paste driveUrl here to show them too.)
+  // Real View-Only Google Drive PDFs (verified public, NO download button!)
+  // builtIn content stays as instant offline backup if Drive is slow in crowds.
   pdfs: {
-    brochure: { title: "School Brochure & Facilities", subtitle: "Std. 1–8 Day School & Std. 5–8 Hostel", builtIn: "intro", driveUrl: "" },
-    introduction: { title: "Gurukul Introduction", subtitle: "Since 1947 • 67 branches • 42,000+ students", builtIn: "intro", driveUrl: "" },
-    timing: { title: "Time Table 2027-28", subtitle: "Day Scholar & Residential (Hostel) schedule", builtIn: "timetable", driveUrl: "" },
-    foodMenu: { title: "Prasad Menu (Satvik Meals)", subtitle: "Weekly Breakfast, Lunch, Snack, Dinner & Night Milk", builtIn: "menu", driveUrl: "" },
-    pamphlet: { title: "Facilities & Sports Guide", subtitle: "AC classrooms, STEM/AI labs, sports & transport", builtIn: "facilities", driveUrl: "" }
+    brochure: {
+      title: "School Brochure (2027-28)",
+      subtitle: "12-page official brochure • View only",
+      builtIn: "intro",
+      driveUrl: "https://drive.google.com/file/d/1aXprkkemusAwZ_hTYJtOVKeVcBiLE6bE/view?usp=sharing"
+    },
+    introduction: {
+      title: "Gurukul Introduction",
+      subtitle: "Since 1947 • 67 branches • 42,000+ students",
+      builtIn: "intro",
+      driveUrl: "https://drive.google.com/file/d/1W5PoY6MZ2qwOY07ZxAhS-B6u5I6TV3pE/view?usp=sharing"
+    },
+    timing: {
+      title: "Time Table 2027-28",
+      subtitle: "Day Scholar & Residential (Hostel) schedule",
+      builtIn: "timetable",
+      driveUrl: "https://drive.google.com/file/d/1dUds5mZJoqsN-1-qMy6JE4LnsRpxA2gU/view?usp=sharing"
+    },
+    foodMenu: {
+      title: "Prasad Menu (Satvik Meals)",
+      subtitle: "Weekly Breakfast, Lunch, Snack, Dinner & Night Milk",
+      builtIn: "menu",
+      driveUrl: "https://drive.google.com/file/d/1RB7l7v1aTGaIAcJsz2s0c8bUSTpSpqJx/view?usp=sharing"
+    },
+    pamphlet: {
+      title: "Facilities & Sports Guide",
+      subtitle: "AC classrooms, STEM/AI labs, sports & transport",
+      builtIn: "facilities",
+      driveUrl: ""
+    }
   },
 
   // Real Google Drive Photo Folders (Campus 1 & Campus 2 — View Only)
@@ -74,7 +99,7 @@ const APP_CONFIG = {
     { title: "21st Century Skills & Bus", desc: "Martial Arts, Design, Public Speaking, Fintech, Entrepreneurship & Day School bus transport." }
   ],
 
-  appVersion: "1.2.0"
+  appVersion: "1.3.1"
 };
 
 window.APP_CONFIG = APP_CONFIG;
