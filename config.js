@@ -59,11 +59,11 @@ const APP_CONFIG = {
     }
   },
 
-  // Campus Video (Google Drive preview — verified public, NO download button!)
+  // Campus Video (Google Drive preview — replaced with new Gurukul video)
   campusVideo: {
     title: "Campus Video",
     subtitle: "Watch our campus tour • View only",
-    driveUrl: "https://drive.google.com/file/d/1N6zFdyjyG1qyVsoLpMnweJLo1egudRQn/view?usp=sharing"
+    driveUrl: "https://drive.google.com/file/d/1APE6SvqZ2OxAlRQPE6N-06Xi36BMNsEB/view?usp=sharing"
   },
 
   // Real Google Drive Photo Folders (Campus 1 & Campus 2 — View Only)
@@ -106,7 +106,7 @@ const APP_CONFIG = {
     { title: "21st Century Skills & Bus", desc: "Martial Arts, Design, Public Speaking, Fintech, Entrepreneurship & Day School bus transport." }
   ],
 
-  appVersion: "1.6.5"
+  appVersion: "1.6.6"
 };
 
 window.APP_CONFIG = APP_CONFIG;
