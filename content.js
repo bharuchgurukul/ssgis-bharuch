@@ -71,7 +71,7 @@ window.SCHOOL_CONTENT = {
       ["2:10 PM – 2:20 PM", "Short Break"],
       ["2:20 PM – 3:00 PM", "Lecture 7"],
       ["3:00 PM – 3:40 PM", "Lecture 8"],
-      ["3:40 PM", "Exit"]
+      ["3:40 PM", "Dispersal Time"]
     ],
     residential: [
       ["5:45 AM – 6:45 AM", "Snan / Pooja"],
