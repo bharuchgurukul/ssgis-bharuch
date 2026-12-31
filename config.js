@@ -6,7 +6,7 @@
  * Share -> "Anyone with the link" -> "Viewer" -> Settings Gear -> UNCHECK
  * "Viewers and commenters can see the option to download, print, and copy".
  */
-const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw6wClsaYO4OE2_Sq-JdcCbNuZmGC9WkEWGDVPuomL7QFzVul5HhlGqHuc-olfsfoZDSw/exec";
+const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxZjnvfLhbvOivq6xRh-y_8XOcFd9Ef9oY0lS97DQDkDhgTgg3DgrsYMpnJAGZFm_5X1w/exec";
 
 const APP_CONFIG = {
   schoolName: "Shree Swaminarayan Gurukul International School-Bharuch",
@@ -106,7 +106,7 @@ const APP_CONFIG = {
     { title: "21st Century Skills & Bus", desc: "Martial Arts, Design, Public Speaking, Fintech, Entrepreneurship & Day School bus transport." }
   ],
 
-  appVersion: "1.6.8"
+  appVersion: "1.6.9"
 };
 
 window.APP_CONFIG = APP_CONFIG;
