@@ -64,7 +64,7 @@ function renderBuiltIn(kind,rawPdfUrl){
     wrap.append(mkList("Admission & Meals Summary",d.admissionNote),mkList("Academic & Campus Facilities",d.academic),mkChips("21st Century Skill Coaching",d.skills),mkChips("Advanced Sports Ground & Wellness",d.sports),el("div","doc-office",C.intro.office));
   }else if(kind==="timetable"){
     const d=C.timetable,h=el("div","doc-head");h.append(el("small","","Daily Schedule"),el("h4","",d.title));wrap.append(h);
-    const tabs=el("div","doc-tabs"),b1=el("button","doc-tab active","Day Scholar (8:05–3:40)"),b2=el("button","doc-tab","Residential / Hostel (5:45–10:00)");
+    const tabs=el("div","doc-tabs"),b1=el("button","doc-tab active","Day Scholar (8:05 AM – 3:40 PM)"),b2=el("button","doc-tab","Residential / Hostel (5:45 AM – 10:00 PM)");
     b1.type=b2.type="button";tabs.append(b1,b2);wrap.append(tabs);
     const body=el("div","doc-card");
     const draw=rows=>{body.textContent="";rows.forEach(([tm,ac])=>{const r=el("div","tt-row");r.append(el("span","tt-time",tm),el("span","tt-act",ac));body.append(r)})};

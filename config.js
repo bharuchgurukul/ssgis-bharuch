@@ -106,7 +106,7 @@ const APP_CONFIG = {
     { title: "21st Century Skills & Bus", desc: "Martial Arts, Design, Public Speaking, Fintech, Entrepreneurship & Day School bus transport." }
   ],
 
-  appVersion: "1.6.6"
+  appVersion: "1.6.7"
 };
 
 window.APP_CONFIG = APP_CONFIG;
